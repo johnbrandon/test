@@ -41,18 +41,32 @@ python3 -m http.server 8000
 
 Any static host works. Two common, free options:
 
-### GitHub Pages
-1. Push this repo to GitHub.
-2. Repo **Settings → Pages** → set **Source** to your default branch, `/root`.
-3. Under **Custom domain**, enter your domain (e.g. `www.example.com`). GitHub
-   writes a `CNAME` file to the repo for you.
-4. At your domain registrar / DNS provider, add records:
+### GitHub Pages (this repo)
+Pages has to be switched on once by hand — GitHub doesn't let automation
+enable it. It's a one-time toggle; after that every push redeploys the site.
+
+1. Go to **Settings → Pages** for `johnbrandon/test`.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Set **Branch** to `claude/accessible-landing-blog-5f2hkf` and folder to
+   **`/ (root)`**, then **Save**.
+4. Wait ~1 minute. Your site goes live at:
+   **https://johnbrandon.github.io/test/**
+   (All internal links are relative, so they work at this `/test/` path and
+   will keep working once you point a custom domain at the root.)
+
+Editing files from the GitHub mobile app commits to the branch, which
+triggers an automatic redeploy — no desktop needed.
+
+#### Pointing your own domain
+5. Once you have a domain, open **Settings → Pages → Custom domain**, enter it
+   (e.g. `www.example.com`), and **Save**. GitHub writes a `CNAME` file for you.
+6. At your domain registrar / DNS provider, add records:
    - A subdomain like `www` → a **CNAME** record pointing to
-     `<your-github-username>.github.io`.
+     `johnbrandon.github.io`.
    - A bare/apex domain like `example.com` → four **A** records pointing to
      GitHub's IPs: `185.199.108.153`, `185.199.109.153`,
      `185.199.110.153`, `185.199.111.153`.
-5. Back in **Settings → Pages**, tick **Enforce HTTPS** once the certificate
+7. Back in **Settings → Pages**, tick **Enforce HTTPS** once the certificate
    is issued (can take a few minutes to an hour).
 
 ### Netlify / Cloudflare Pages / Vercel

@@ -4,11 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page not found — Your Name</title>
-    <link rel="stylesheet" href="/style.css" />
+    <!-- Styles are inlined here on purpose: GitHub serves this page for any
+         unknown URL, so a relative stylesheet link can't be relied on. -->
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.65;
+        color: #1a1a1a;
+        background: #fff;
+        max-width: 68ch;
+        margin-inline: auto;
+        padding: 3rem 1.25rem;
+      }
+      a {
+        color: #0b5cad;
+      }
+    </style>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <main id="main">
+    <main>
       <h1>Page not found</h1>
       <p>Sorry, that page doesn&rsquo;t exist.</p>
       <p><a href="/">&larr; Back to home</a></p>
