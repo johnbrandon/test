@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building a thing: a worked example — Your Name</title>
+    <meta
+      name="description"
+      content="A sample blog post demonstrating images, code, and video."
+    />
+    <!-- Note the ../ : this file lives in posts/, the stylesheet is one level up -->
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="canonical" href="https://example.com/posts/hello-world.html" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <p class="site-title"><a href="/">Your Name</a></p>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#writing">Writing</a></li>
+          <li><a href="/#projects">Projects</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article>
+        <h1>Building a thing: a worked example</h1>
+        <p class="post-meta">
+          <time datetime="2026-07-17">17 July 2026</time>
+        </p>
+
+        <p>
+          This post exists to show the three kinds of media you mentioned
+          rendering correctly: a photo, a code snippet, and an embedded
+          YouTube video. Delete it once you&rsquo;ve written your first real
+          post, or use it as a template.
+        </p>
+
+        <h2>A photo</h2>
+        <p>
+          Wrap images in a <code>&lt;figure&gt;</code> with a
+          <code>&lt;figcaption&gt;</code>, and always write meaningful
+          <code>alt</code> text describing what the image shows.
+        </p>
+        <figure>
+          <img
+            src="images/example.jpg"
+            alt="Replace with a real photo and describe it here for screen readers."
+            width="1200"
+            height="800"
+          />
+          <figcaption>
+            A caption explaining the photo. (Drop a real image at
+            <code>posts/images/example.jpg</code>.)
+          </figcaption>
+        </figure>
+
+        <h2>A code snippet</h2>
+        <p>
+          Use <code>&lt;pre&gt;&lt;code&gt;</code> for blocks. Long lines
+          scroll horizontally instead of breaking the layout. Remember to
+          escape <code>&lt;</code>, <code>&gt;</code>, and <code>&amp;</code>
+          inside code.
+        </p>
+        <pre><code>function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+console.log(greet("world"));</code></pre>
+
+        <h2>A YouTube video</h2>
+        <p>
+          Wrap the embed in <code>&lt;div class="video"&gt;</code> so it stays
+          16:9 and responsive, and give the <code>&lt;iframe&gt;</code> a
+          <code>title</code> so it&rsquo;s labelled for assistive technology.
+          Replace <code>VIDEO_ID</code> with your video&rsquo;s ID.
+        </p>
+        <div class="video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+            title="A descriptive title for the embedded video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <p><a href="/">&larr; Back to home</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; <span>2026</span> Your Name &middot;
+        <a href="mailto:you@example.com">you@example.com</a>
+      </p>
+    </footer>
+  </body>
+</html>

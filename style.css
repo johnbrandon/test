@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Minimal, accessible stylesheet
+   - System font, black text on a light background
+   - One readable column, generous line-height
+   - Everything scales with the reader's font-size (rem/ch units)
+   ========================================================================== */
+
+:root {
+  --text: #1a1a1a;          /* near-black: softer than #000 but still ~16:1 contrast */
+  --text-muted: #4a4a4a;
+  --background: #ffffff;
+  --surface: #f4f4f4;       /* code blocks, subtle panels */
+  --border: #dddddd;
+  --link: #0b5cad;          /* passes WCAG AA on white */
+  --link-visited: #6a2caf;
+  --focus: #0b5cad;
+  --measure: 68ch;          /* comfortable line length for reading */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Respect the user's browser font-size preference; don't hard-code px on body */
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 1.125rem;      /* ~18px default, scales with browser setting */
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--background);
+  /* Keep content in a single readable column, centred, with breathing room */
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+/* ---- Skip link: visible only when focused via keyboard ------------------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--text);
+  color: var(--background);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 0 4px 0;
+  z-index: 10;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---- Headings ------------------------------------------------------------ */
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+  font-weight: 700;
+}
+h1 {
+  font-size: 2rem;
+  margin-top: 0;
+}
+h2 {
+  font-size: 1.5rem;
+}
+h3 {
+  font-size: 1.2rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1rem;
+}
+
+/* ---- Links --------------------------------------------------------------- */
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+a:visited {
+  color: var(--link-visited);
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ---- Visible focus indicator for keyboard users -------------------------- */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---- Site header / navigation ------------------------------------------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.site-header .site-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+.site-header .site-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Post lists on the landing page ------------------------------------- */
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+.post-list li {
+  margin-bottom: 1.5rem;
+}
+.post-list h3 {
+  margin: 0 0 0.25rem;
+}
+.post-list time {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Media: images render responsively, never overflow ------------------ */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+figure {
+  margin: 1.5rem 0;
+}
+figure img {
+  border-radius: 4px;
+}
+figcaption {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+/* ---- Responsive video embeds (YouTube etc.) ----------------------------- */
+/* Wrap iframes in <div class="video"> so they keep a 16:9 box on any screen */
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem 0;
+  background: var(--surface);
+}
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 4px;
+}
+
+/* ---- Code: inline and blocks -------------------------------------------- */
+code,
+pre,
+kbd,
+samp {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  font-size: 0.95em;
+}
+code {
+  background: var(--surface);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+pre {
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;          /* long lines scroll rather than break layout */
+  line-height: 1.5;
+}
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* ---- Blockquotes --------------------------------------------------------- */
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* ---- Article metadata ---------------------------------------------------- */
+.post-meta {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: -0.25rem;
+}
+
+/* ---- Footer -------------------------------------------------------------- */
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Horizontal rule ----------------------------------------------------- */
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* ---- Honour reduced-motion preferences ---------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
