@@ -1,0 +1,88 @@
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${PHPLIST_DB_NAME:-phplist}
+      MARIADB_USER: ${PHPLIST_DB_USER:-phplist}
+      MARIADB_PASSWORD: ${PHPLIST_DB_PASSWORD:?set PHPLIST_DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${PHPLIST_DB_ROOT_PASSWORD:?set PHPLIST_DB_ROOT_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  phplist:
+    build:
+      context: .
+      args:
+        PHPLIST_VERSION: ${PHPLIST_VERSION:-3.6.16}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # Host:Container. Put a TLS-terminating reverse proxy in front for HTTPS.
+      - "${PHPLIST_HTTP_PORT:-8080}:80"
+    environment:
+      PHPLIST_DB_HOST: db
+      PHPLIST_DB_NAME: ${PHPLIST_DB_NAME:-phplist}
+      PHPLIST_DB_USER: ${PHPLIST_DB_USER:-phplist}
+      PHPLIST_DB_PASSWORD: ${PHPLIST_DB_PASSWORD}
+      PHPLIST_DOMAIN: ${PHPLIST_DOMAIN:-localhost}
+      PHPLIST_BOUNCE_EMAIL: ${PHPLIST_BOUNCE_EMAIL:-}
+      PHPLIST_SMTP_HOST: ${PHPLIST_SMTP_HOST}
+      PHPLIST_SMTP_PORT: ${PHPLIST_SMTP_PORT:-587}
+      PHPLIST_SMTP_USER: ${PHPLIST_SMTP_USER}
+      PHPLIST_SMTP_PASSWORD: ${PHPLIST_SMTP_PASSWORD}
+      PHPLIST_SMTP_SECURE: ${PHPLIST_SMTP_SECURE:-tls}
+      PHPLIST_BATCH_SIZE: ${PHPLIST_BATCH_SIZE:-100}
+      PHPLIST_BATCH_PERIOD: ${PHPLIST_BATCH_PERIOD:-3600}
+    volumes:
+      # Persist uploaded images/attachments across container rebuilds.
+      - uploads:/var/www/html/lists/uploadimages
+
+  # Runs phpList's queue + bounce processing on a schedule.
+  # Uses the same built image; just loops instead of serving HTTP.
+  cron:
+    build:
+      context: .
+      args:
+        PHPLIST_VERSION: ${PHPLIST_VERSION:-3.6.16}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PHPLIST_DB_HOST: db
+      PHPLIST_DB_NAME: ${PHPLIST_DB_NAME:-phplist}
+      PHPLIST_DB_USER: ${PHPLIST_DB_USER:-phplist}
+      PHPLIST_DB_PASSWORD: ${PHPLIST_DB_PASSWORD}
+      PHPLIST_DOMAIN: ${PHPLIST_DOMAIN:-localhost}
+      PHPLIST_BOUNCE_EMAIL: ${PHPLIST_BOUNCE_EMAIL:-}
+      PHPLIST_SMTP_HOST: ${PHPLIST_SMTP_HOST}
+      PHPLIST_SMTP_PORT: ${PHPLIST_SMTP_PORT:-587}
+      PHPLIST_SMTP_USER: ${PHPLIST_SMTP_USER}
+      PHPLIST_SMTP_PASSWORD: ${PHPLIST_SMTP_PASSWORD}
+      PHPLIST_SMTP_SECURE: ${PHPLIST_SMTP_SECURE:-tls}
+      PHPLIST_BATCH_SIZE: ${PHPLIST_BATCH_SIZE:-100}
+      PHPLIST_BATCH_PERIOD: ${PHPLIST_BATCH_PERIOD:-3600}
+    volumes:
+      - uploads:/var/www/html/lists/uploadimages
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        CFG=/var/www/html/lists/config/config.php
+        while true; do
+          echo "[cron] processing queue $(date -u)";
+          php /var/www/html/lists/admin/index.php -c "$$CFG" -pprocessqueue || true;
+          php /var/www/html/lists/admin/index.php -c "$$CFG" -pprocessbounces || true;
+          sleep 300;
+        done
+
+volumes:
+  db_data:
+  uploads:
