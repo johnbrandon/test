@@ -1,0 +1,8 @@
+# Instagram usernames to open — one per line.
+# Blank lines and lines starting with "#" are ignored.
+# A leading "@" is optional.
+
+# Examples (replace with the accounts you follow):
+instagram
+nasa
+natgeo
