@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini CRM</title>
+    <meta
+      name="description"
+      content="A small, self-contained CRM: import a contacts CSV, then search, edit, tag and track your contacts and accounts. Runs entirely in your browser."
+    />
+    <link rel="stylesheet" href="crm.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b5cad'/%3E%3Ccircle cx='8' cy='6' r='2.6' fill='white'/%3E%3Cpath d='M2.7 14a5.3 5.3 0 0110.6 0z' fill='white'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="app-bar">
+      <p class="brand"><a href="#/dashboard">Mini&nbsp;CRM</a></p>
+      <nav class="app-nav" aria-label="Modules">
+        <ul>
+          <li><a href="#/dashboard" data-nav="dashboard">Dashboard</a></li>
+          <li><a href="#/contacts" data-nav="contacts">Contacts</a></li>
+          <li><a href="#/accounts" data-nav="accounts">Accounts</a></li>
+          <li><a href="#/import" data-nav="import">Import &amp; data</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <noscript>
+        <p class="notice">
+          This CRM needs JavaScript: it parses your CSV and stores your data in
+          your own browser, with no server involved.
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Your data stays in this browser (<code>localStorage</code>) &mdash; it is
+        never uploaded. Use <a href="#/import">Import &amp; data</a> to export a
+        backup or clear everything.
+      </p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="crm.js"></script>
+  </body>
+</html>
